@@ -1,0 +1,5 @@
+# 本番サイトに載せない資料（GitHubには残る）
+CLAUDE.md
+README.md
+docs
+tests

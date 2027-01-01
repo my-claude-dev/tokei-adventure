@@ -1,5 +1,7 @@
 # 引継ぎパッケージ検証結果（2027-01-01）
 
+> この文書は引継ぎ時点（改修前）の記録。改修後の仕様と未確認事項は HANDOFF.md、確認手順は TEST_CHECKLIST.md を参照。
+
 ## 原本
 初回提供の公開用 ZIP を取得し、index.html、README.md、.gitignore を変更せず展開して baseline/ に収録した。
 元ZIPのSHA-256:
