@@ -103,4 +103,24 @@ assert.equal(run('stars(4)'),'☆☆☆');
 assert.equal(run('stars(5)'),'★☆☆');
 assert.equal(run('stars(8)'),'★★☆');
 assert.equal(run('stars(10)'),'★★★');
-console.log('PASS: time arithmetic, clock angles, 1,000 randomly generated sessions / 10,000 questions, choices, scoring, unlocking, simulated persistence, star thresholds.');
+// Minute notation, spoken time, and start positions of the long hand.
+for(let m=1;m<60;m++)if(m!==30)assert.equal(run('timeText('+(180+m)+')'),'3じ'+m+([2,5,7,9].includes(m%10)?'ふん':'ぷん'));
+assert.deepEqual(data('[sayTime(0),sayTime(181),sayTime(210)]'),['12時','3時1分','3時半']);
+for(let l=1;l<5;l++){
+  run('game={level:'+l+',qs:questions('+l+'),i:0,score:0}');
+  const offsets=new Set();
+  for(let n=0;n<200;n++){run('nextQuestion()');assert.notEqual(run('game.current'),run('game.q.t'));offsets.add(run('wrap(game.current-game.q.t,60)'));}
+  assert(offsets.size>1,'Long hand must not always start at the same offset');
+}
+// Record backup: round trip, typing variations, damage detection, never lowers a record.
+for(let n=0;n<300;n++){
+  const r={best:Array.from({length:5},()=>Math.floor(Math.random()*11)),plays:Array.from({length:5},()=>Math.floor(Math.random()*5000)),unlocked:n%5};
+  const code=run('encodeRecord('+JSON.stringify(r)+')');
+  assert.deepEqual(data('decodeRecord('+JSON.stringify(code)+')'),{best:r.best,unlocked:r.unlocked,plays:r.plays});
+  assert.deepEqual(data('decodeRecord('+JSON.stringify(' 控え：'+code.toLowerCase().replace(/-/g,'－')+'\n')+')'),{best:r.best,unlocked:r.unlocked,plays:r.plays});
+}
+const sample=run('encodeRecord({best:[10,9,8,7,3],plays:[3,2,1,4,1],unlocked:4})');
+for(const bad of ['','T1-',sample.slice(0,-1),sample.replace('A98','A99'),'<b>x</b>'])assert.equal(run('decodeRecord('+JSON.stringify(bad)+')'),null);
+assert.deepEqual(data('mergeRecord({best:[10,2,0,0,0],plays:[5,1,0,0,0],unlocked:1,sound:false},{best:[8,9,1,0,0],plays:[2,3,1,0,0],unlocked:2})'),{best:[10,9,1,0,0],plays:[5,3,1,0,0],unlocked:2,sound:false});
+assert.deepEqual(data('INTRO.map(x=>x.length>0&&x.every(s=>s.t>=0&&s.t<720&&s.text&&s.say))'),[true,true,true,true,true]);
+console.log('PASS: time arithmetic, clock angles, 1,000 randomly generated sessions / 10,000 questions, choices, scoring, unlocking, simulated persistence, star thresholds, minute notation, start positions, record backup, stage introductions.');
