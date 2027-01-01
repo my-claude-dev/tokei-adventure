@@ -4,7 +4,7 @@
 - アプリ名：とけいの ぼうけん
 - 対象：5歳前後（未就学児～小学校低学年）
 - コンセプト：時計を読める→自分で針を合わせられる→細かな分も読める。
-- 公開：GitHub EasternCloud1669/tokei-adventure → Vercel（Hobby）。公開完了画面で Deployed to Production を確認した経緯あり。
+- 公開：GitHub my-claude-dev/tokei-adventure → Vercel（Hobby）。公開完了画面で Deployed to Production を確認した経緯あり。
 - 本番URLはVercelのProduction Domainを確認。現在の公開内容は未確認。
 - 原本：初回提供の tokei-adventure-github.zip。アプリ本体は無変更でbaselineに収録。
 

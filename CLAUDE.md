@@ -7,7 +7,7 @@
 - スマホ・タブレット・PC。特にiPhone/iPad Safari、Android Chrome、Amazon Fireタブレットのブラウザを意識。実機対応を検証してから保証する。
 
 ## 正本と運用
-- 正本: https://github.com/EasternCloud1669/tokei-adventure
+- 正本: https://github.com/my-claude-dev/tokei-adventure
 - 既存Vercel HobbyプロジェクトにGit連携済み。mainが本番対象（現状を確認）。
 - 初回実装: index.html にHTML/CSS/JavaScriptを収録。外部依存なし・バックエンドなし。
 - 当面はシンプルな静的サイト構成を維持する。フレームワーク、ビルド処理、新しい依存関係、外部通信、サーバーを加える前には理由・代替案・運用影響を説明して承認を得る。
